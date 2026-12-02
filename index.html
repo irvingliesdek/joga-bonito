@@ -1686,7 +1686,7 @@ body.overlay-open { overflow: hidden; }
 // Hét versienummer van de app; hier ophogen bij een release. De deploy leest
 // deze waarde en hangt er het commit-kenmerk achter voor de naam van de
 // service worker cache, zodat die ook verloopt als je het bumpen vergeet.
-const APP_VERSION = '2.20.2';
+const APP_VERSION = '2.21.0';
 
 const STORAGE_KEY = 'jogaBonito_v2';
 const UNSYNCED_KEY = 'jogaBonito_unsynced';
@@ -2122,6 +2122,43 @@ const IMPORT_WEDSTRIJDEN = [
       { type: 'goal', minute: 14, half: 1, team: 'away' },
       { type: 'goal', minute: 14, half: 1, team: 'away' },
       { type: 'goal', minute: 17, half: 1, team: 'home', scorer: 'Irving' },
+    ],
+  },
+  {
+    sleutel: '2026-12-02|Tandmere City', versie: 1,
+    date: '2026-12-02', opponent: 'Tandmere City', sporthal: 'Waterwijk', comp: 'beker',
+    season: '2026/27', scoreHome: 18, scoreAway: 3,
+    // Voorlopig alleen wie in de tijdlijn van srza staat; de rest van de
+    // selectie volgt nog.
+    squad: ['Marco', 'Irving', 'Rayvano', 'Amine', 'Fouad', 'Said'],
+    captain: 'Irving',
+    // Minuten, doelpuntenmakers en de kaart uit srza, waar de klok van 1 naar
+    // 40 loopt. Irving gaf vijf assists, waarvan vier op Rayvano, maar niet
+    // bij welke goals; ze tellen mee zonder aan een doelpunt te hangen.
+    assistsNamen: [['Irving', 5]],
+    events: [
+      { type: 'goal', minute: 5, half: 1, team: 'home', scorer: 'Rayvano' },
+      { type: 'goal', minute: 10, half: 1, team: 'home', scorer: 'Amine' },
+      { type: 'card', minute: 12, half: 1, cardType: 'green', player: 'Amine' },
+      { type: 'goal', minute: 12, half: 1, team: 'away' },
+      { type: 'goal', minute: 14, half: 1, team: 'away' },
+      { type: 'goal', minute: 15, half: 1, team: 'home', scorer: 'Rayvano' },
+      { type: 'goal', minute: 15, half: 1, team: 'home', scorer: 'Amine' },
+      { type: 'goal', minute: 17, half: 1, team: 'home', scorer: 'Fouad' },
+      { type: 'goal', minute: 17, half: 1, team: 'home', scorer: 'Marco' },
+      { type: 'goal', minute: 22, half: 2, team: 'home', scorer: 'Irving' },
+      { type: 'goal', minute: 23, half: 2, team: 'home', scorer: 'Rayvano' },
+      { type: 'goal', minute: 23, half: 2, team: 'home', scorer: 'Rayvano' },
+      { type: 'goal', minute: 25, half: 2, team: 'home', scorer: 'Said' },
+      { type: 'goal', minute: 26, half: 2, team: 'home', scorer: 'Fouad' },
+      { type: 'goal', minute: 27, half: 2, team: 'home', scorer: 'Rayvano' },
+      { type: 'goal', minute: 31, half: 2, team: 'home', scorer: 'Amine' },
+      { type: 'goal', minute: 33, half: 2, team: 'home', scorer: 'Amine' },
+      { type: 'goal', minute: 34, half: 2, team: 'home', scorer: 'Fouad' },
+      { type: 'goal', minute: 35, half: 2, team: 'away' },
+      { type: 'goal', minute: 37, half: 2, team: 'home', scorer: 'Irving' },
+      { type: 'goal', minute: 39, half: 2, team: 'home', scorer: 'Fouad' },
+      { type: 'goal', minute: 39, half: 2, team: 'home', scorer: 'Rayvano' },
     ],
   },
 ];

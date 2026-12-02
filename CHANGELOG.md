@@ -9,6 +9,15 @@ wordt opgeslagen, **minor** bij een nieuwe functie of zichtbare gedragsveranderi
 
 ---
 
+## [2.21.0] — 2 december 2026
+
+### Toegevoegd
+- **Tandmere City 18–3 in de beker staat in de app.** Alle 21 doelpunten zijn
+  vastgelegd met de minuten uit srza, plus de groene kaart van Amine en de
+  vijf assists van Irving. De rest van de selectie volgt nog.
+
+---
+
 ## [2.20.2] — 25 november 2026
 
 ### Opgelost
