@@ -1,12 +1,12 @@
 {
-  "lastUpdated": "2026-12-02T07:02:21.242Z",
+  "lastUpdated": "2026-12-03T07:14:10.077Z",
   "team": {
-    "played": 9,
-    "wins": 7,
+    "played": 10,
+    "wins": 8,
     "draws": 1,
     "losses": 1,
-    "goalsFor": 48,
-    "goalsAgainst": 26,
+    "goalsFor": 66,
+    "goalsAgainst": 29,
     "position": 3,
     "points": 22
   },
@@ -158,6 +158,16 @@
   ],
   "uitslagen": [
     {
+      "date": "2026-12-02",
+      "comp": "BK",
+      "time": "19:00",
+      "hal": "WATERWIJK",
+      "opp": "Tandmere City (2b)",
+      "home": true,
+      "jb": 18,
+      "opp_s": 3
+    },
+    {
       "date": "2026-11-09",
       "comp": "1A",
       "time": "20:24",
@@ -249,14 +259,6 @@
     }
   ],
   "programma": [
-    {
-      "date": "2026-12-02",
-      "comp": "BK",
-      "time": "19:00",
-      "hal": "WATERWIJK",
-      "opp": "Tandmere City (2b)",
-      "home": true
-    },
     {
       "date": "2026-12-17",
       "comp": "1A",
