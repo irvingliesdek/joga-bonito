@@ -12,7 +12,8 @@
     "2026-10-26|Ter Laak Boomverzorging",
     "2026-11-03|Novia Facts",
     "2026-11-03|Novia Facts",
-    "2026-11-09|Galàcticos"
+    "2026-11-09|Galàcticos",
+    "2026-12-02|Tandmere City"
   ],
   "_seedVersion": 6,
   "matchday": {
@@ -4844,9 +4845,235 @@
       "verzameltijd": "",
       "vlagger": "p4",
       "vlaggerNaam": "Rayvano"
+    },
+    {
+      "_import": "2026-12-02|Tandmere City",
+      "_importVersie": 1,
+      "assistsNamen": [
+        [
+          "Irving",
+          5
+        ]
+      ],
+      "captain": "p2",
+      "comp": "beker",
+      "date": "2026-12-02",
+      "events": [
+        {
+          "half": 1,
+          "minute": 5,
+          "ownGoal": false,
+          "scoreAfter": "1–0",
+          "scorerId": "p4",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 1,
+          "minute": 10,
+          "ownGoal": false,
+          "scoreAfter": "2–0",
+          "scorerId": "p11",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "cardType": "green",
+          "half": 1,
+          "minute": 12,
+          "playerId": "p11",
+          "playerNaam": "Amine",
+          "type": "card"
+        },
+        {
+          "half": 1,
+          "minute": 12,
+          "ownGoal": false,
+          "scoreAfter": "2–1",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "half": 1,
+          "minute": 14,
+          "ownGoal": false,
+          "scoreAfter": "2–2",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "half": 1,
+          "minute": 15,
+          "ownGoal": false,
+          "scoreAfter": "3–2",
+          "scorerId": "p4",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 1,
+          "minute": 15,
+          "ownGoal": false,
+          "scoreAfter": "4–2",
+          "scorerId": "p11",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 1,
+          "minute": 17,
+          "ownGoal": false,
+          "scoreAfter": "5–2",
+          "scorerId": "p12",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 1,
+          "minute": 17,
+          "ownGoal": false,
+          "scoreAfter": "6–2",
+          "scorerId": "p1",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 22,
+          "ownGoal": false,
+          "scoreAfter": "7–2",
+          "scorerId": "p2",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 23,
+          "ownGoal": false,
+          "scoreAfter": "8–2",
+          "scorerId": "p4",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 23,
+          "ownGoal": false,
+          "scoreAfter": "9–2",
+          "scorerId": "p4",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 25,
+          "ownGoal": false,
+          "scoreAfter": "10–2",
+          "scorerId": "p10",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 26,
+          "ownGoal": false,
+          "scoreAfter": "11–2",
+          "scorerId": "p12",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 27,
+          "ownGoal": false,
+          "scoreAfter": "12–2",
+          "scorerId": "p4",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 31,
+          "ownGoal": false,
+          "scoreAfter": "13–2",
+          "scorerId": "p11",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 33,
+          "ownGoal": false,
+          "scoreAfter": "14–2",
+          "scorerId": "p11",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 34,
+          "ownGoal": false,
+          "scoreAfter": "15–2",
+          "scorerId": "p12",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 35,
+          "ownGoal": false,
+          "scoreAfter": "15–3",
+          "team": "away",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 37,
+          "ownGoal": false,
+          "scoreAfter": "16–3",
+          "scorerId": "p2",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 39,
+          "ownGoal": false,
+          "scoreAfter": "17–3",
+          "scorerId": "p12",
+          "team": "home",
+          "type": "goal"
+        },
+        {
+          "half": 2,
+          "minute": 39,
+          "ownGoal": false,
+          "scoreAfter": "18–3",
+          "scorerId": "p4",
+          "team": "home",
+          "type": "goal"
+        }
+      ],
+      "flyingKeeper": false,
+      "half": 2,
+      "id": "m60",
+      "opponent": "Tandmere City",
+      "scoreAway": 3,
+      "scoreHome": 18,
+      "season": "2026/27",
+      "sporthal": "Waterwijk",
+      "squad": [
+        "p1",
+        "p2",
+        "p4",
+        "p11",
+        "p12",
+        "p10"
+      ],
+      "status": "finished"
     }
   ],
-  "nextMatchId": 60,
+  "nextMatchId": 61,
   "nextPlayerId": 13,
   "players": [
     {
@@ -4948,5 +5175,5 @@
   ],
   "season": "2026/27",
   "teamName": "Joga Bonito",
-  "updatedAt": 1795937894174
+  "updatedAt": 1796248860833
 }
