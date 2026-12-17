@@ -9,6 +9,15 @@ wordt opgeslagen, **minor** bij een nieuwe functie of zichtbare gedragsveranderi
 
 ---
 
+## [2.22.0] — 17 december 2026
+
+### Toegevoegd
+- **Weddingcars by DK 4–3 staat in de app.** De thuiswedstrijd van vanavond in
+  Waterwijk is vastgelegd met de zeven doelpunten uit srza en de selectie van
+  zes man, met Erfan op doel.
+
+---
+
 ## [2.21.0] — 2 december 2026
 
 ### Toegevoegd
