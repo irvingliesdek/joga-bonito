@@ -609,11 +609,8 @@ await check('Matchday werkt zonder dat er een wedstrijd bestaat', async () => {
 });
 
 await check('een achteraf vastgelegde wedstrijd komt er één keer in', async () => {
-  // Rayvano hoort erbij: hij was man of the match tegen Novia Facts, en zonder
-  // speler in de selectie kan de import die niet koppelen.
   const { w: w12 } = await loadAndLogin(fbShape({
-    teamName: 'Joga Bonito', season: '2026/27',
-    players: [...spelers, { id: 'p9', name: 'Rayvano', number: 9, isKeeper: false, isCaptain: false, foot: 'R', photo: null }],
+    teamName: 'Joga Bonito', season: '2026/27', players: spelers,
     nextPlayerId: 13, nextMatchId: 2, matches: [], _seedVersion: 6, updatedAt: 1, currentMatch: null,
   }));
   const limako = () => JSON.parse(w12.eval("JSON.stringify(DB.matches.filter(m => m.opponent === 'Limako'))"));
@@ -667,12 +664,6 @@ await check('een achteraf vastgelegde wedstrijd komt er één keer in', async ()
   assert(ally, 'Ally United ontbreekt');
   assert(ally.vlaggerNaam === 'Erfan', `vlagger is ${ally.vlaggerNaam} in plaats van Erfan`);
   assert(!(ally.squad || []).includes(ally.vlagger), 'de vlagger staat ten onrechte in de selectie');
-
-  // En de man of the match hoort mee te komen, uit de selectie van die avond.
-  const novia = JSON.parse(w12.eval("JSON.stringify(DB.matches.find(m => m._import === '2026-09-16|Novia Facts'))"));
-  assert(novia, 'Novia Facts ontbreekt');
-  assert(novia.motm, 'Novia Facts heeft geen man of the match');
-  assert((novia.squad || []).includes(novia.motm), 'de man of the match speelde niet mee');
 
   // En ze tellen mee in de stats van dit seizoen.
   const aantal = Number(w12.eval('IMPORT_WEDSTRIJDEN.length'));
@@ -856,6 +847,41 @@ await check('het spelersprofiel telt de historie niet dubbel', async () => {
   assert(Number(dit[1]) === ditSeizoen.length,
     `2026/27 toont ${dit[1]} wedstrijden terwijl er dit seizoen ${ditSeizoen.length} gespeeld zijn`);
   return `${wed} wed, ${g} G, ${a} A; ${ditSeizoen.length} dit seizoen`;
+});
+
+await check('de man of the match komt nergens meer voor', async () => {
+  // Irving heeft de man of the match in december 2026 voorgoed geschrapt. Een
+  // wedstrijd die al op MOTM stond, of er een in de data heeft, toont hem niet.
+  const { w: wm, loginError: fout } = await loadAndLogin(fbShape({
+    teamName: 'Joga Bonito', season: '2026/27', players: spelers,
+    nextPlayerId: 13, nextMatchId: 5, matches: [
+      wedstrijd('m1', '2026-11-20', 'Oude Data', 3, 1, { squad: ['p1', 'p2'], motm: 'p2' }),
+    ],
+    currentMatch: {
+      id: 'm9', date: '2026-12-01', opponent: 'Eindsignaal FC', sporthal: 'Haven', comp: 'comp',
+      squad: ['p1', 'p2'], lineup: [], events: [], keeper: 'p1', captain: 'p2', motm: null,
+      flyingKeeper: false, scoreHome: 2, scoreAway: 1, half: 2, status: 'fulltime',
+    },
+  }));
+  assert(!fout, `inloggen crasht de app: ${fout}`);
+  const verboden = /man of the match|motm/i;
+
+  wm.renderMatchView();
+  const eind = wm.document.getElementById('matchContent').textContent;
+  assert(!verboden.test(eind), 'het eindscherm vraagt nog om een man of the match');
+  assert(/Opslaan/.test(eind), 'het eindscherm heeft geen knop om op te slaan');
+  wm.finishMatch();
+  assert(wm.eval('DB.currentMatch') === null, 'opslaan rondt de wedstrijd niet af');
+
+  wm.eval("selectedStatsSeason = 'current'; renderStatsPage();");
+  assert(!verboden.test(wm.document.getElementById('statsContent').textContent), 'Stats toont nog MotM');
+
+  wm.showPlayerProfile('p2');
+  assert(!verboden.test(wm.document.getElementById('playerProfileContent').textContent), 'het profiel toont nog MOTM');
+
+  wm.eval("showMatchDetail(DB.matches.find(m => m.opponent === 'Oude Data').id)");
+  assert(!verboden.test(wm.document.getElementById('matchDetail').textContent), 'het wedstrijdscherm toont nog MOTM');
+  return 'eindscherm, Stats, profiel en wedstrijd zonder MOTM';
 });
 
 await check('het versienummer staat in de topbar en is stempelbaar', () => {

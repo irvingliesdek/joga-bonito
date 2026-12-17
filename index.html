@@ -1431,26 +1431,6 @@ body.overlay-open { overflow: hidden; }
 .card-type-btn.yellow-selected { border-color: var(--card-yellow); background: var(--card-yellow-bg); }
 .card-type-btn.red-selected { border-color: var(--card-red); background: var(--card-red-bg); }
 
-/* ===== MOTM ===== */
-.motm-section { text-align: center; padding: 20px; }
-.motm-section h3 { font-size: 1rem; margin-bottom: 4px; }
-.motm-section p { font-size: 0.82rem; color: var(--text-muted); margin-bottom: 16px; }
-.motm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
-.motm-player {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 12px 6px;
-  border: 2px solid var(--border);
-  border-radius: var(--radius-sm);
-  cursor: pointer;
-  transition: all var(--transition);
-}
-.motm-player.selected { border-color: var(--navy); background: var(--navy-10); }
-.motm-player .motm-name { font-size: 0.72rem; font-weight: 600; text-align: center; }
-
-
 /* ===== GOAL CELEBRATION ===== */
 .goal-celebration {
   position: fixed;
@@ -1522,7 +1502,6 @@ body.overlay-open { overflow: hidden; }
 /* ===== RESPONSIVE ===== */
 @media (min-width: 480px) {
   .squad-grid { grid-template-columns: 1fr 1fr 1fr; }
-  .motm-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ===== MENU DOTS ===== */
@@ -1686,7 +1665,7 @@ body.overlay-open { overflow: hidden; }
 // Hét versienummer van de app; hier ophogen bij een release. De deploy leest
 // deze waarde en hangt er het commit-kenmerk achter voor de naam van de
 // service worker cache, zodat die ook verloopt als je het bumpen vergeet.
-const APP_VERSION = '2.22.0';
+const APP_VERSION = '2.23.0';
 
 const STORAGE_KEY = 'jogaBonito_v2';
 const UNSYNCED_KEY = 'jogaBonito_unsynced';
@@ -1981,7 +1960,7 @@ const IMPORT_WEDSTRIJDEN = [
     date: '2026-09-16', opponent: 'Novia Facts', sporthal: 'Waterwijk', comp: 'comp',
     season: '2026/27', scoreHome: 8, scoreAway: 1,
     squad: ['Marco', 'Kenneth', 'Lawin', 'Said', 'Rayvano', 'Irving', 'Lyzairo', 'Gregory'],
-    keeper: 'Marco', captain: 'Irving', motm: 'Rayvano', vlagger: 'Gregory',
+    keeper: 'Marco', captain: 'Irving', vlagger: 'Gregory',
     // Minuten uit srza, waar de klok van 1 naar 40 loopt; doelpuntenmakers en
     // assists zoals ze na afloop zijn doorgegeven. Bij de 1-4 wist niemand meer
     // wie de assist gaf, dus die blijft leeg in plaats van een gok.
@@ -2004,7 +1983,7 @@ const IMPORT_WEDSTRIJDEN = [
     date: '2026-09-21', opponent: 'Ander Kallyber FC', sporthal: 'Haven', comp: 'comp',
     season: '2026/27', scoreHome: 4, scoreAway: 3,
     squad: ['Marco', 'Irving', 'Lawin', 'Bobby', 'Rayvano', 'Lyzairo', 'Kenneth', 'Said'],
-    keeper: 'Marco', captain: 'Irving', motm: 'Irving', vlagger: 'Said',
+    keeper: 'Marco', captain: 'Irving', vlagger: 'Said',
     // Minuten uit srza, waar de klok van 1 naar 40 loopt. srza noteert de 3-0
     // als L.A. Ortega; van de aanwezigen is dat Lyzairo.
     events: [
@@ -2086,7 +2065,7 @@ const IMPORT_WEDSTRIJDEN = [
     date: '2026-11-03', opponent: 'Novia Facts', sporthal: 'Buiten', comp: 'comp',
     season: '2026/27', scoreHome: 7, scoreAway: 3,
     squad: ['Marco', 'Irving', 'Rayvano', 'Lawin', 'Lyzairo', 'Gregory', 'Fouad'],
-    keeper: 'Marco', captain: 'Marco', motm: 'Rayvano',
+    keeper: 'Marco', captain: 'Marco',
     // Minuten en doelpuntenmakers uit srza, waar de klok van 1 naar 40 loopt.
     // Van de assists is alleen bekend wie ze gaf, niet bij welk doelpunt;
     // ze tellen dus mee zonder aan een goal te hangen. Er was geen vlagger.
@@ -2219,7 +2198,7 @@ function importeerWedstrijden() {
       squad: w.squad.map(idVan).filter(Boolean), lineup: [],
       keeper: idVan(w.keeper), captain: idVan(w.captain), flyingKeeper: false,
       events, scoreHome: w.scoreHome, scoreAway: w.scoreAway, assistsNamen: w.assistsNamen || [],
-      half: 2, motm: idVan(w.motm), vlagger: idVan(w.vlagger), vlaggerNaam: w.vlagger || null,
+      half: 2, motm: null, vlagger: idVan(w.vlagger), vlaggerNaam: w.vlagger || null,
       zaaldienst: null, zaaldienstNaam: null, status: 'finished',
     });
     gedaan.push(w.sleutel);
@@ -2815,8 +2794,8 @@ function onTimerEnd() {
     });
   } else {
     cm.status = 'fulltime'; saveData();
-    showPhaseOverlay('Einde Wedstrijd', `${cm.scoreHome} – ${cm.scoreAway}`, 'Man of the Match', () => {
-      hidePhaseOverlay(); renderMatchView();
+    showPhaseOverlay('Einde Wedstrijd', `${cm.scoreHome} – ${cm.scoreAway}`, 'Opslaan', () => {
+      hidePhaseOverlay(); finishMatch();
     });
   }
 }
@@ -3063,8 +3042,7 @@ function getPlayerCareerStats(name, id) {
     totalPlayed += played.length;
   });
 
-  const motm = toArray(DB.matches).filter(m => m && m.status === 'finished' && m.motm === id).length;
-  return { seasons, totalGoals, totalAssists, totalPlayed, motm };
+  return { seasons, totalGoals, totalAssists, totalPlayed };
 }
 
 function showPlayerProfile(id) {
@@ -3103,18 +3081,16 @@ function showPlayerProfile(id) {
       const keeperMatches = DB.matches.filter(m => m.status === 'finished' && m.keeper === id);
       const cleanSheets = keeperMatches.filter(m => m.scoreAway === 0).length;
       const goalsAgainstPer = keeperMatches.length ? (keeperMatches.reduce((s, m) => s + m.scoreAway, 0) / keeperMatches.length).toFixed(1) : '–';
-      h += `<div class="pp-stats" style="margin-top:1px">
+      h += `<div class="pp-stats" style="margin-top:1px;grid-template-columns:repeat(2,1fr)">
         <div class="pp-stat"><div class="pp-stat-val">${cleanSheets}</div><div class="pp-stat-label">Clean sheets</div></div>
         <div class="pp-stat"><div class="pp-stat-val">${goalsAgainstPer}</div><div class="pp-stat-label">Tegen / wed.</div></div>
-        <div class="pp-stat"><div class="pp-stat-val">${career.motm}</div><div class="pp-stat-label">MOTM</div></div>
       </div>`;
     } else {
       const ratio = ((career.totalGoals + career.totalAssists) / career.totalPlayed).toFixed(1);
       const gpw = career.totalGoals ? (career.totalGoals / career.totalPlayed).toFixed(1) : '0';
-      h += `<div class="pp-stats" style="margin-top:1px">
+      h += `<div class="pp-stats" style="margin-top:1px;grid-template-columns:repeat(2,1fr)">
         <div class="pp-stat"><div class="pp-stat-val">${ratio}</div><div class="pp-stat-label">G+A / wed.</div></div>
         <div class="pp-stat"><div class="pp-stat-val">${gpw}</div><div class="pp-stat-label">Goals / wed.</div></div>
-        <div class="pp-stat"><div class="pp-stat-val">${career.motm}</div><div class="pp-stat-label">MOTM</div></div>
       </div>`;
     }
   }
@@ -3185,7 +3161,7 @@ function renderMatchView() {
   else if (cm.status === 'squad') renderMatchSquad(c);
   else if (cm.status === 'lineup') renderMatchLineup(c);
   else if (cm.status === 'half1' || cm.status === 'half2') renderMatchLive(c);
-  else if (cm.status === 'fulltime') renderMatchMOTM(c);
+  else if (cm.status === 'fulltime') renderMatchEinde(c);
   else renderMatchIdle(c);
   updateLiveDot();
 }
@@ -3965,11 +3941,13 @@ function saveCard() {
 }
 
 // =========================================================
-// MAN OF THE MATCH
+// EINDE WEDSTRIJD
 // =========================================================
-function renderMatchMOTM(c) {
+// Na het eindsignaal slaat de overlay de wedstrijd meteen op. Dit scherm
+// verschijnt alleen als de app tussendoor herstart, of bij een wedstrijd die
+// in een oudere versie nog op de man-of-the-match-keuze stond.
+function renderMatchEinde(c) {
   const cm = DB.currentMatch;
-  const squad = cm.squad.map(id => getPlayer(id)).filter(Boolean).sort((a,b) => a.number - b.number);
 
   let h = `<div class="match-header">
     <div class="match-half-label">Einde Wedstrijd</div>
@@ -3979,17 +3957,7 @@ function renderMatchMOTM(c) {
       <span class="match-team-name away${teamNameClass(cm.opponent)}">${cm.opponent}</span>
     </div></div>
   </div>
-  <div class="card motm-section">
-    <h3>&#11088; Man of the Match</h3><p>Kies de beste speler van de wedstrijd</p>
-    <div class="motm-grid">`;
-  squad.forEach(p => {
-    h += `<div class="motm-player ${cm.motm===p.id?'selected':''}" onclick="selectMOTM('${p.id}')">
-      ${avatarHTML(p)} <div class="motm-name">${p.name}</div></div>`;
-  });
-  h += `</div><div style="display:flex;gap:8px">
-    <button class="btn btn-outline btn-block" onclick="skipMOTM()">Overslaan</button>
-    <button class="btn btn-primary btn-block" onclick="finishMatch()" ${!cm.motm?'disabled':''}>Opslaan</button>
-  </div></div>`;
+  <button class="btn btn-primary btn-block" style="margin-top:12px" onclick="finishMatch()">Opslaan</button>`;
 
   if (cm.events.length > 0) {
     h += `<div class="card" style="margin-top:12px"><h3 style="font-size:0.88rem;margin-bottom:12px">Wedstrijdverloop</h3><div class="timeline">`;
@@ -3999,8 +3967,6 @@ function renderMatchMOTM(c) {
   c.innerHTML = h;
 }
 
-function selectMOTM(id) { DB.currentMatch.motm = id; saveData(); renderMatchView(); }
-function skipMOTM() { DB.currentMatch.motm = null; finishMatch(); }
 function finishMatch() {
   const cm = DB.currentMatch;
   cm.status = 'finished';
@@ -4239,7 +4205,6 @@ function renderSeasonStats(season) {
     <div class="tab-row" id="statTabs">
       <button class="tab-btn active" data-sort="goals">Goals</button>
       <button class="tab-btn" data-sort="assists">Assists</button>
-      <button class="tab-btn" data-sort="motm">MotM</button>
       <button class="tab-btn" data-sort="cards">Kaarten</button>
       <button class="tab-btn" data-sort="vlagger">Vlaggen</button>
       <button class="tab-btn" data-sort="zaaldienst">Zaaldienst</button>
@@ -4267,7 +4232,7 @@ function setupSeasonLeaderboard(season) {
   const finished = seasonMatches(season);
   if (!finished.length) return;
   const ps = {};
-  DB.players.forEach(p => { ps[p.id] = { goals:0, assists:0, greens:0, yellows:0, reds:0, motm:0, played:0, cleanSheets:0, vlagger:0, zaaldienst:0 }; });
+  DB.players.forEach(p => { ps[p.id] = { goals:0, assists:0, greens:0, yellows:0, reds:0, played:0, cleanSheets:0, vlagger:0, zaaldienst:0 }; });
   finished.forEach(m => {
     ['vlagger', 'zaaldienst'].forEach(taak => {
       const naam = taakVan(m, taak);
@@ -4287,7 +4252,6 @@ function setupSeasonLeaderboard(season) {
       }
     });
     losseAssists(m).forEach(([pid, n]) => { if (ps[pid]) ps[pid].assists += n; });
-    if (m.motm && ps[m.motm]) ps[m.motm].motm++;
     if (m.scoreAway === 0 && m.keeper && ps[m.keeper]) ps[m.keeper].cleanSheets++;
   });
   renderLeaderboard(ps, 'goals');
@@ -4306,7 +4270,6 @@ function renderLeaderboard(ps, sortBy) {
   let sortFn;
   if (sortBy==='goals') sortFn = (a,b) => b[1].goals-a[1].goals || b[1].assists-a[1].assists;
   else if (sortBy==='assists') sortFn = (a,b) => b[1].assists-a[1].assists || b[1].goals-a[1].goals;
-  else if (sortBy==='motm') sortFn = (a,b) => b[1].motm-a[1].motm || b[1].goals-a[1].goals;
   else if (sortBy==='vlagger' || sortBy==='zaaldienst') sortFn = (a,b) => (b[1][sortBy]||0)-(a[1][sortBy]||0) || b[1].played-a[1].played;
   else sortFn = (a,b) => (b[1].greens+b[1].yellows+b[1].reds)-(a[1].greens+a[1].yellows+a[1].reds);
 
@@ -4316,7 +4279,7 @@ function renderLeaderboard(ps, sortBy) {
     <div class="avatar avatar-sm" style="visibility:hidden"></div>
     <span class="player-name" style="font-size:0.78rem;font-weight:700;color:var(--text-muted);flex:1">Naam</span>
     <div class="lb-stats" style="color:var(--text-muted);font-size:0.72rem">
-      <span>G</span><span>A</span><span>MotM</span>
+      <span>G</span><span>A</span>
     </div>
   </div>`;
   sorted.forEach(([id, s], i) => {
@@ -4327,7 +4290,6 @@ function renderLeaderboard(ps, sortBy) {
       : sortBy === 'zaaldienst' ? `<span>&#128203; ${s.zaaldienst || 0}</span>`
       : `<span>${s.goals}</span><span>${s.assists}</span>`;
     if (!taakKolom) {
-      if (s.motm) stats += `<span>${s.motm}</span>`;
       if (s.cleanSheets) stats += `<span>🧤 ${s.cleanSheets}</span>`;
       if (s.greens) stats += `<span>&#x1F7E2; ${s.greens}</span>`;
       if (s.yellows) stats += `<span>&#x1F7E1; ${s.yellows}</span>`;
@@ -4852,14 +4814,6 @@ function renderRetroModal() {
   }
   h += `</div>`;
 
-  h += `<div class="form-group" style="margin-top:8px"><label>Man of the Match</label>
-    <select id="retroMotm" onchange="retroState.motm=this.value||null">
-      <option value="">— Geen —</option>`;
-  players.forEach(p => {
-    h += `<option value="${p.id}" ${rs.motm===p.id?'selected':''}>#${p.number} ${p.name}</option>`;
-  });
-  h += `</select></div>`;
-
   const canSave = !rs.matchId ? rs.opponent.trim() : true;
   h += `<button class="btn btn-primary btn-block" onclick="saveRetroMatch()" ${canSave?'':'disabled'}>Opslaan</button>
     <button class="modal-cancel" onclick="retroState=null;closeModal()">Annuleren</button>`;
@@ -4945,7 +4899,6 @@ function saveRetroMatch() {
   const rs = retroState;
   const scoreHome = parseInt(document.getElementById('retroHome').value) || 0;
   const scoreAway = parseInt(document.getElementById('retroAway').value) || 0;
-  const motm = document.getElementById('retroMotm').value || null;
 
   const events = [];
   let runHome = 0, runAway = 0;
@@ -4967,7 +4920,6 @@ function saveRetroMatch() {
       m.scoreHome = scoreHome;
       m.scoreAway = scoreAway;
       m.events = events;
-      m.motm = motm;
       m.status = 'finished';
       if (rs.comp) m.comp = rs.comp;
     }
@@ -4978,7 +4930,7 @@ function saveRetroMatch() {
       date: rs.date, opponent: rs.opponent.trim(), sporthal: rs.sporthal,
       comp: rs.comp || 'comp',
       squad: [], lineup: [], keeper: null, captain: null, flyingKeeper: false,
-      events, scoreHome, scoreAway, half: 2, motm, status: 'finished'
+      events, scoreHome, scoreAway, half: 2, motm: null, status: 'finished'
     });
   }
 
@@ -5420,9 +5372,8 @@ async function shareMatchCard(matchId) {
 
   const lineH = 24;
   const goalsH = goalLines.length ? goalLines.length * lineH + 36 : 0;
-  const motmH = m.motm ? 44 : 0;
   const lineupH = hasLineup ? 50 : 0;
-  const H = 240 + goalsH + motmH + lineupH + 50;
+  const H = 240 + goalsH + lineupH + 50;
   canvas.width = W;
   canvas.height = H;
 
@@ -5518,23 +5469,6 @@ async function shareMatchCard(matchId) {
     const lineupStr = (keeperPlayer ? keeperPlayer.name + ' (GK)' : '') +
       (fieldLineup.length ? ' · ' + fieldLineup.map(p => p.name).join(' · ') : '');
     ctx.fillText(lineupStr, PAD + 8, y);
-  }
-
-  // MOTM
-  if (m.motm) {
-    y += 4;
-    ctx.strokeStyle = '#2A2A2A';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(PAD, y + 8);
-    ctx.lineTo(W - PAD, y + 8);
-    ctx.stroke();
-
-    y += 30;
-    ctx.textAlign = 'center';
-    ctx.font = '600 12px "Nunito", sans-serif';
-    ctx.fillStyle = '#F59E0B';
-    ctx.fillText('⭐ Man of the Match: ' + getPlayerName(m.motm), W / 2, y);
   }
 
   // Footer
@@ -6134,10 +6068,10 @@ async function sharePlayerCard(id) {
     const extra = [
       { val: ratio, label: 'G+A / wed.' },
       { val: gpw, label: 'Goals / wed.' },
-      { val: String(career.motm), label: 'MOTM' },
     ];
+    const extraW = (W - PAD * 2) / extra.length;
     extra.forEach((s, i) => {
-      const x = PAD + i * statW + statW / 2;
+      const x = PAD + i * extraW + extraW / 2;
       ctx.font = '800 16px "Montserrat", sans-serif';
       ctx.fillStyle = '#C4922E';
       ctx.textAlign = 'center';

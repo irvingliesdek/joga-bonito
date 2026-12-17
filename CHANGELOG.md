@@ -9,6 +9,15 @@ wordt opgeslagen, **minor** bij een nieuwe functie of zichtbare gedragsveranderi
 
 ---
 
+## [2.23.0] — 17 december 2026
+
+### Verwijderd
+- **De man of the match is uit de app.** Na het eindsignaal sla je de
+  wedstrijd nu meteen op, zonder keuzescherm. Hij staat ook niet meer op
+  Stats, op het spelersprofiel, op de deelkaarten en bij achteraf invoeren.
+
+---
+
 ## [2.22.0] — 17 december 2026
 
 ### Toegevoegd

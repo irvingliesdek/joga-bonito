@@ -27,7 +27,7 @@ Single-file HTML app (`index.html`, ~6200 regels). Alle CSS + JS inline, geen bu
 **Data**: Firebase Realtime Database (`/data`) als bron van waarheid, met localStorage (`jogaBonito_v2`) als offline cache. Alle state zit in het globale `DB` object. Firebase-project `futsal-joga-bonito` staat op Irvings persoonlijke Google-account, niet op de Daylee organization. Drie toegestane accounts, afgedwongen via database rules op e-mailadres.
 
 **Structuur van index.html** — zoek op de blokcommentaren (`// ===== NAAM =====`), niet op regelnummers; die schuiven:
-HTML + CSS met brand guide bovenaan → data layer (normalizeDB, saveData, Firebase auth + sync, seed) → HISTORY → timer → navigatie/modals/toasts → Team → match flow (setup → squad → lineup → live) → goals → event editing → kaarten + straftijd + MOTM → match detail → Stats → Wedstrijden → retroactieve invoer → analyse → share cards → helpers + init.
+HTML + CSS met brand guide bovenaan → data layer (normalizeDB, saveData, Firebase auth + sync, seed) → HISTORY → timer → navigatie/modals/toasts → Team → match flow (setup → squad → lineup → live) → goals → event editing → kaarten + straftijd → einde wedstrijd → match detail → Stats → Wedstrijden → retroactieve invoer → analyse → share cards → helpers + init.
 
 ### Firebase-valkuilen
 
@@ -89,7 +89,9 @@ Topbar is zwart met goud logo. Knoppen: goud achtergrond, zwart tekst. Share car
 
 ## Match flow (state machine)
 
-`setup` → `squad` → `lineup` → `half1` → `halftime` → `half2` → `fulltime` → `motm` → `finished`
+`setup` → `squad` → `lineup` → `half1` → `halftime` → `half2` → `fulltime` → `finished`
+
+De man of the match is in december 2026 op verzoek van Irving voorgoed geschrapt. Bouw hem niet terug; oude wedstrijden kunnen nog een `motm`-veld hebben, maar de app toont het nergens.
 
 Timer start NIET automatisch — gebruiker drukt zelf op play. Dat geldt ook voor de straftijd bij een kaart: die begint pas bij de hervatting, dus je drukt per straf zelf op play.
 
