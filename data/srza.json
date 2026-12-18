@@ -1,14 +1,14 @@
 {
-  "lastUpdated": "2026-12-17T05:32:12.698Z",
+  "lastUpdated": "2026-12-18T05:29:24.408Z",
   "team": {
-    "played": 10,
-    "wins": 8,
+    "played": 11,
+    "wins": 9,
     "draws": 1,
     "losses": 1,
-    "goalsFor": 66,
-    "goalsAgainst": 29,
+    "goalsFor": 70,
+    "goalsAgainst": 32,
     "position": 3,
-    "points": 22
+    "points": 25
   },
   "standen": [
     {
@@ -38,26 +38,26 @@
     {
       "pos": 3,
       "team": "Joga Bonito",
-      "g": 9,
-      "w": 7,
+      "g": 10,
+      "w": 8,
       "gl": 1,
       "v": 1,
-      "dv": 48,
-      "dt": 26,
-      "ds": 22,
-      "p": 22
+      "dv": 52,
+      "dt": 29,
+      "ds": 23,
+      "p": 25
     },
     {
       "pos": 4,
       "team": "Ander Kallyber Fc",
-      "g": 10,
+      "g": 11,
       "w": 5,
-      "gl": 1,
+      "gl": 2,
       "v": 4,
-      "dv": 41,
-      "dt": 37,
+      "dv": 43,
+      "dt": 39,
       "ds": 4,
-      "p": 16
+      "p": 17
     },
     {
       "pos": 5,
@@ -74,13 +74,13 @@
     {
       "pos": 6,
       "team": "Weddingcars By Dk",
-      "g": 10,
+      "g": 11,
       "w": 4,
       "gl": 2,
-      "v": 4,
-      "dv": 26,
-      "dt": 36,
-      "ds": -10,
+      "v": 5,
+      "dv": 29,
+      "dt": 40,
+      "ds": -11,
       "p": 14
     },
     {
@@ -146,17 +146,27 @@
     {
       "pos": 12,
       "team": "Novia Facts",
-      "g": 11,
+      "g": 12,
       "w": 1,
-      "gl": 1,
+      "gl": 2,
       "v": 9,
-      "dv": 28,
-      "dt": 53,
+      "dv": 30,
+      "dt": 55,
       "ds": -25,
-      "p": 4
+      "p": 5
     }
   ],
   "uitslagen": [
+    {
+      "date": "2026-12-17",
+      "comp": "1A",
+      "time": "19:00",
+      "hal": "WATERWIJK",
+      "opp": "Weddingcars By Dk",
+      "home": true,
+      "jb": 4,
+      "opp_s": 3
+    },
     {
       "date": "2026-12-02",
       "comp": "BK",
@@ -259,14 +269,6 @@
     }
   ],
   "programma": [
-    {
-      "date": "2026-12-17",
-      "comp": "1A",
-      "time": "19:00",
-      "hal": "WATERWIJK",
-      "opp": "Weddingcars By Dk",
-      "home": true
-    },
     {
       "date": "2027-01-04",
       "comp": "1A",
