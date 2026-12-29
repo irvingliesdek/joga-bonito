@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28T13:49:24.128Z",
+  "lastUpdated": "2026-12-29T13:13:45.731Z",
   "team": {
     "played": 11,
     "wins": 9,
@@ -291,6 +291,14 @@
       "time": "20:24",
       "hal": "HAVEN",
       "opp": "Jai Hanuman 1",
+      "home": true
+    },
+    {
+      "date": "2027-01-21",
+      "comp": "BK",
+      "time": "21:06",
+      "hal": "BUITEN",
+      "opp": "Limako (1a)",
       "home": true
     },
     {
